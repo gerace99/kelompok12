@@ -1,0 +1,233 @@
+/* Reset & Font Lucu */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    background-color: #fff5f8;
+    background-image: 
+        radial-gradient(#ffc2d4 2px, transparent 2px),
+        radial-gradient(#bde0fe 2px, #fff5f8 2px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    color: #4a3b47;
+    padding: 50px 20px 30px 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animasi & Posisi Stiker Hiasan Melayang */
+.floating-stickers {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 2.3rem;
+    opacity: 0.75;
+    animation: floatAnim 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+}
+
+.s1 { top: 8%; left: 6%; animation-delay: 0s; }
+.s2 { top: 15%; right: 8%; animation-delay: 1s; font-size: 2.6rem; }
+.s3 { top: 45%; left: 3%; animation-delay: 2s; }
+.s4 { top: 65%; right: 4%; animation-delay: 0.5s; }
+.s5 { bottom: 12%; left: 8%; animation-delay: 1.5s; }
+.s6 { bottom: 18%; right: 10%; animation-delay: 2.5s; font-size: 2.5rem; }
+.s7 { top: 5%; left: 48%; animation-delay: 1.2s; font-size: 2rem; }
+.s8 { top: 52%; right: 48%; animation-delay: 3s; opacity: 0.35; }
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0px) rotate(-5deg); }
+    50% { transform: translateY(-14px) rotate(8deg); }
+}
+
+/* Desain Header */
+.team-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 55px auto;
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffafcc, #ffc8dd);
+    color: #7b2cbf;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 6px 15px rgba(255, 175, 204, 0.45);
+    margin-bottom: 16px;
+}
+
+.main-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.9rem;
+    font-weight: 700;
+    color: #ff4d8d;
+    text-shadow: 3px 3px 0px #ffe5ec, 5px 5px 0px rgba(255, 77, 141, 0.15);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #6d597a;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 12px 22px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 2px dashed #ffb3c6;
+    line-height: 1.5;
+}
+
+/* Grid Container Khusus 3 Kartu Simetris */
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 980px; /* Ukuran pas agar 3 kartu proporsional di tengah */
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Desain Dasar Kartu Anggota */
+.member-card {
+    background-color: #ffffff;
+    border-radius: 28px;
+    padding: 36px 24px 26px 24px;
+    text-align: center;
+    position: relative;
+    border: 3px solid #ffffff;
+    box-shadow: 0 12px 25px rgba(181, 131, 141, 0.14);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-10px) rotate(1deg);
+}
+
+/* Ikon Es Krim di Pojok Atas Kartu */
+.card-top-icon {
+    position: absolute;
+    top: -18px;
+    right: 18px;
+    font-size: 2rem;
+    background: #ffffff;
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid #ffe5ec;
+}
+
+/* Variasi Warna 3 Kartu */
+.card-pink {
+    background: linear-gradient(180deg, #fff0f5 0%, #ffffff 45%);
+    border-color: #ffc2d1;
+}
+.card-pink .member-role { background-color: #ffe5ec; color: #d6336c; }
+.card-pink .photo-wrapper { border-color: #ff8fab; }
+
+.card-mint {
+    background: linear-gradient(180deg, #eefcf8 0%, #ffffff 45%);
+    border-color: #b7e4c7;
+}
+.card-mint .member-role { background-color: #d8f3dc; color: #2d6a4f; }
+.card-mint .photo-wrapper { border-color: #74c69d; }
+
+.card-taro {
+    background: linear-gradient(180deg, #f5f0ff 0%, #ffffff 45%);
+    border-color: #d8bbff;
+}
+.card-taro .member-role { background-color: #e5d4ff; color: #6a4c93; }
+.card-taro .photo-wrapper { border-color: #b185db; }
+
+/* Foto Profil Bergaya Stiker Bulat */
+.photo-wrapper {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 16px auto;
+    border-radius: 50%;
+    padding: 4px;
+    border: 3px dashed #ff8fab;
+    background-color: #ffffff;
+}
+
+.member-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ffe5ec;
+}
+
+/* Badge Peran */
+.member-role {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.member-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #3d2c3e;
+    margin-bottom: 10px;
+}
+
+.member-bio {
+    font-size: 0.9rem;
+    color: #6d597a;
+    line-height: 1.55;
+    margin-bottom: 20px;
+}
+
+/* Info Kelas & Absen */
+.member-info {
+    display: flex;
+    justify-content: space-around;
+    background-color: #faf6f8;
+    padding: 10px 12px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    color: #5e4b56;
+    border: 1px dashed #e5ced6;
+}
+
+/* Footer Lucu */
+.cute-footer {
+    text-align: center;
+    margin-top: 50px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    color: #9d7589;
+    position: relative;
+    z-index: 1;
+}
+
